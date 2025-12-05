@@ -3,16 +3,24 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:frontend_flutter/main.dart';
 
 void main() {
-  testWidgets('App generation message displayed', (WidgetTester tester) async {
-    await tester.pumpWidget(const MyApp());
+  testWidgets('Shows Tic Tac Toe title and initial status', (WidgetTester tester) async {
+    await tester.pumpWidget(const TicTacToeApp());
 
-    expect(find.text('frontend_flutter App is being generated...'), findsOneWidget);
-    expect(find.byType(CircularProgressIndicator), findsOneWidget);
+    expect(find.text('Tic Tac Toe'), findsOneWidget);
+    expect(find.textContaining('Your move, X'), findsOneWidget);
   });
 
-  testWidgets('App bar has correct title', (WidgetTester tester) async {
-    await tester.pumpWidget(const MyApp());
+  testWidgets('Tap places an X, then O', (WidgetTester tester) async {
+    await tester.pumpWidget(const TicTacToeApp());
+    // First tap: index 0 -> X
+    await tester.tap(find.byType(InkWell).first);
+    await tester.pumpAndSettle();
+    expect(find.text('X'), findsWidgets);
 
-    expect(find.text('frontend_flutter'), findsOneWidget);
+    // Second tap: choose another tile -> O
+    final allTiles = find.byType(InkWell);
+    await tester.tap(allTiles.at(1));
+    await tester.pumpAndSettle();
+    expect(find.text('O'), findsWidgets);
   });
 }
